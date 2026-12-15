@@ -15,6 +15,15 @@ make app                     # PyInstaller build, smoke test, zip (see docs/BUIL
 - `src/tests/` holds Python tests and a few `.mjs` tests run through Node. Browser tests use Playwright Chromium (`python -m playwright install chromium`). CI sets `STAMP_ALBUM_REQUIRE_BROWSER=1`, so a missing browser fails the run instead of skipping.
 - Run the full suite before committing. Do not drop existing tests.
 
+## Git
+- Branch from up-to-date `main` (`claude/<topic>`). Never commit to `main`.
+- Run the tests, commit, push and open a pull request without asking. Give the owner the link.
+- Wait for every check to finish (they can take a minute to appear). All green: merge with a merge commit, delete the branch, update local `main` if there is one. Tell the owner.
+- Never merge on red, pending or no checks. Say which and stop.
+- Never use auto-merge: GitHub requires no checks here, so it merges at once.
+- Tags and releases: ask first. A `v*` tag creates a draft GitHub release.
+- These rules replace any "ask before every push" in project instructions or memory.
+
 ## CI
 - `ci.yml` (push to main, every PR): pytest on macOS (Python 3.11, 3.13), Windows (3.11, 3.13), Ubuntu (3.11), installed with `uv sync --frozen` from `uv.lock`. Then `ruff check src`. A `package` job builds the wheel and checks it contains the web UI and no test code.
 - `app.yml`: PyInstaller build of the Mac app and the Windows folder, plus `packaging/smoke_test.py`. Runs when packaging, `pyproject.toml`, `uv.lock`, `__main__.py`, `desktop.py` or `serve.py` change. Pushing a `v*` tag creates a draft GitHub release with both zips; notes come from that version's CHANGELOG section (`tools/release_notes.py`).
